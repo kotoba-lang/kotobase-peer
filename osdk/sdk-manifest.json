@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.kotoba-lang-kotobase-peer-v1",
+  "ontologyApiName": "kotobaLangKotobasePeer",
+  "ontologySha256": "73c062b0c9acfd41bab5c169220a76345f17fa4cea1150bdaf8c7aba13f78b13",
+  "ontologyMetadataSha256": "62b985f730711349b0dcb72b6b7d879773d03abd4f5fd196837cb78c5179822e",
+  "sdkTreeSha256": "2f86989a700b4c026c4937e438c97432e9181d4d1627906c8bb55360d6480adf",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a9c0c80592ee574506928053933ff22662cbfb942b8ae118361a67cb127e09e1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "96c0774ee1d55b26214338028a192b59eca80f5b10e02a8a11e656f9bc39baa3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c27350529e42e3123b542ac420a06502efe773d51dbc9a86d7bd9b15a33c6ce4"
+    },
+    {
+      "path": "sdk/ontology/actions/compactArrangement.ts",
+      "sha256": "649e4db726b4dbaa19aa34f2a0cc573444e1e1dbb309d6264dea5b0c1e4cf2d7"
+    },
+    {
+      "path": "sdk/ontology/actions/garbageCollectSegment.ts",
+      "sha256": "057a5b37d69d645cc3b31aa67b37a8eb63fbbde6ea83046972e2627b63abeac4"
+    },
+    {
+      "path": "sdk/ontology/actions/invalidateQueryPlanCache.ts",
+      "sha256": "847e3bfe9bd5112fa40ac8a53553cfdd8f1abd44ccc90a60b7f2ce34503e4b7c"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshMaterializedView.ts",
+      "sha256": "754796e69a084513d3781a30cc743bd3057192ab183afdfa7e35fb783d95caba"
+    },
+    {
+      "path": "sdk/ontology/actions/transactDatom.ts",
+      "sha256": "3171ee43ac1c3a3b7d9fe2416dec75da9b785cf9b30219ee414ff4d127008a72"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7705aa82b1ce75ea714956511917b296afdad66aad1c4cea5e608346e19e0a4d"
+    },
+    {
+      "path": "sdk/ontology/objects/ArrangementIndex.ts",
+      "sha256": "b6083fa40f4f59a057f31c577c4d467c63b2a482671db8c4ffbf58fa1bf7d7c6"
+    },
+    {
+      "path": "sdk/ontology/objects/CommitChain.ts",
+      "sha256": "80549e44d4f99c11f7a2babf6ba938874a02c86ecaa97c77bd6dfe765536acc5"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomRecord.ts",
+      "sha256": "6121c300f026c46edfea6fd361dd65389e94e39dfc131606e2d09f5049193c53"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterializedView.ts",
+      "sha256": "b1553df26fd8661454343d17cecf75e5f16a48bdd9904b3dccf1cf65ce05b0de"
+    },
+    {
+      "path": "sdk/ontology/objects/ObjectStoreSegment.ts",
+      "sha256": "5cf176a7df2386f4b121470b53bc6f76b28edec21168303aa4e48317310785a4"
+    },
+    {
+      "path": "sdk/ontology/objects/QueryPlan.ts",
+      "sha256": "16e3da295a7d88be3a521502756f49ba3a88bfe16bc123ac78a97a28bc0d3f9f"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "04021c5b845c19ec82debf3d023de1e8c53c88c93b708aefe722f68e8fe56372"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "450bbab2040c7b3de1b54058c48b5f7c1f62491d80cd1b58f66d0143d952a817"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/kotobase-peer
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.kotobasepeerontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/kotobase-peer")
+  (:iri-base "https://itonami.cloud/ns/kotobase-peer-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kotobase-peer-ontology/DatomRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotobase-peer-ontology/datomId)
+    (:required [:kotobase-peer-ontology/datomId :kotobase-peer-ontology/entityId :kotobase-peer-ontology/attribute :kotobase-peer-ontology/value :kotobase-peer-ontology/txTime :kotobase-peer-ontology/isRetracted :kotobase-peer-ontology/chainId])
+    (:invariant "A datom with isRetracted=true must have a txTime strictly greater than the txTime of its corresponding assertion.")
+    (:meaning "Enforces that every datom is uniquely identified by its content-addressed CID and that retraction semantics are consistent with the tx-time"))
+
+  (class :kotobase-peer-ontology/ArrangementIndex
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotobase-peer-ontology/arrangementId)
+    (:required [:kotobase-peer-ontology/arrangementId :kotobase-peer-ontology/indexType :kotobase-peer-ontology/segmentCount :kotobase-peer-ontology/totalEntries :kotobase-peer-ontology/lastCompaction :kotobase-peer-ontology/isCompactionPending :kotobase-peer-ontology/datomId :kotobase-peer-ontology/planId])
+    (:invariant "sum(segmentCount entries) == totalEntries for all ArrangementIndex instances at quiescent state.")
+    (:meaning "Guarantees that the 4-covering-index arrangement maintains the same total entry count as the underlying datom store at every compaction boun"))
+
+  (class :kotobase-peer-ontology/CommitChain
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotobase-peer-ontology/chainId)
+    (:required [:kotobase-peer-ontology/chainId :kotobase-peer-ontology/headCid :kotobase-peer-ontology/prevCid :kotobase-peer-ontology/commitCount :kotobase-peer-ontology/snapshotRoot :kotobase-peer-ontology/indexRoot :kotobase-peer-ontology/lastCommitTime :kotobase-peer-ontology/viewId])
+    (:invariant "For all commits c in a chain: c.prevCid == predecessor.headCid, and the headCid is the CID of the final commit.")
+    (:meaning "Ensures that every CommitChain forms a valid IPLD-linked chain where each commit's prevCid matches the headCid of its predecessor."))
+
+  (class :kotobase-peer-ontology/MaterializedView
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotobase-peer-ontology/viewId)
+    (:required [:kotobase-peer-ontology/viewId :kotobase-peer-ontology/viewName :kotobase-peer-ontology/sourceChainId :kotobase-peer-ontology/deltaCount :kotobase-peer-ontology/isStale :kotobase-peer-ontology/lastRefreshTime])
+    (:invariant "A MaterializedView with isStale=true must be refreshed before any query plan targeting it is executed.")
+    (:meaning "Tracks whether a MaterializedView is stale relative to its source CommitChain and enforces refresh before serving queries."))
+
+  (class :kotobase-peer-ontology/QueryPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotobase-peer-ontology/planId)
+    (:required [:kotobase-peer-ontology/planId :kotobase-peer-ontology/queryText :kotobase-peer-ontology/estimatedCost :kotobase-peer-ontology/isCached :kotobase-peer-ontology/scanSourceCount :kotobase-peer-ontology/joinStrategy])
+    (:invariant "A segment with isOrphaned=true must have gcEligibleTime set and must not be referenced by any active CommitChain.")
+    (:meaning "Manages the lifecycle of ObjectStoreSegments from creation through orphaning to garbage collection eligibility."))
+
+  (class :kotobase-peer-ontology/ObjectStoreSegment
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotobase-peer-ontology/segmentId)
+    (:required [:kotobase-peer-ontology/segmentId :kotobase-peer-ontology/byteSize :kotobase-peer-ontology/entryCount :kotobase-peer-ontology/isOrphaned :kotobase-peer-ontology/createdTime :kotobase-peer-ontology/gcEligibleTime :kotobase-peer-ontology/chainId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A content-addressed segment in the object store backing the commit chain."))
+
+  (relation :kotobase-peer-ontology/datomBelongsToArrangement
+    (:from :kotobase-peer-ontology/DatomRecord)
+    (:to :kotobase-peer-ontology/ArrangementIndex)
+    (:foreign-key :kotobase-peer-ontology/datomId))
+
+  (relation :kotobase-peer-ontology/commitChainContainsDatom
+    (:from :kotobase-peer-ontology/CommitChain)
+    (:to :kotobase-peer-ontology/DatomRecord)
+    (:foreign-key :kotobase-peer-ontology/chainId))
+
+  (relation :kotobase-peer-ontology/materializedViewDerivedFromChain
+    (:from :kotobase-peer-ontology/MaterializedView)
+    (:to :kotobase-peer-ontology/CommitChain)
+    (:foreign-key :kotobase-peer-ontology/viewId))
+
+  (relation :kotobase-peer-ontology/queryPlanUsesArrangement
+    (:from :kotobase-peer-ontology/QueryPlan)
+    (:to :kotobase-peer-ontology/ArrangementIndex)
+    (:foreign-key :kotobase-peer-ontology/planId))
+
+  (relation :kotobase-peer-ontology/commitChainStoresSegment
+    (:from :kotobase-peer-ontology/CommitChain)
+    (:to :kotobase-peer-ontology/ObjectStoreSegment)
+    (:foreign-key :kotobase-peer-ontology/chainId))
+
+  (cross-relation :kotobase-peer-ontology/kotobasePeerOntologyToRepositoryAnchor
+    (:from :kotobase-peer-ontology/DatomRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kotobase-peer-ontology/repositoryAnchorId))
+
+  (cross-relation :kotobase-peer-ontology/kotobasePeerOntologyToCanonicalParent
+    (:from :kotobase-peer-ontology/DatomRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kotobase-peer-ontology/canonicalTargetId))
+
+  (action :kotobase-peer-ontology/transact-datom
+    (:target :kotobase-peer-ontology/DatomRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assert or retract a single datom into the store, advancing the commit chain."))
+
+  (action :kotobase-peer-ontology/compact-arrangement
+    (:target :kotobase-peer-ontology/ArrangementIndex)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a compaction of the arrangement to merge segments and reclaim space."))
+
+  (action :kotobase-peer-ontology/refresh-materialized-view
+    (:target :kotobase-peer-ontology/MaterializedView)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply pending deltas to bring the materialized view up to date with the source chain."))
+
+  (action :kotobase-peer-ontology/invalidate-query-plan-cache
+    (:target :kotobase-peer-ontology/QueryPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Remove cached query plans to force re-planning after schema or statistics changes."))
+
+  (action :kotobase-peer-ontology/garbage-collect-segment
+    (:target :kotobase-peer-ontology/ObjectStoreSegment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Remove an orphaned object store segment that is no longer referenced by any commit chain."))
+
+)

@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/kotobase-peer
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.kotobasepeerontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/kotobase-peer")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 2321)
+    (:md/sha256 "daf2200214f0fb7c178353f6f6bc6d030afb918e90ee080aba5079e920a0de46"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION.md")
+    (:md/role :doc)
+    (:md/bytes 2272)
+    (:md/sha256 "a18f0c860536616d02b051de3230c8c010cc91b3ca40e9fe487629a68f3dd7b0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 46577)
+    (:md/sha256 "c0d3d1cf7c635ba70238ba8ad8ed830eda82f144064d660e4fc1382747e35a6a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1114)
+    (:md/sha256 "2182f30a367569a16f6ffcc7de926c47d0eba003939a50f3bdf853a3203df991"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/kotobase-ldbc/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2493)
+    (:md/sha256 "de2d4a1a1bae0676bcee339692bf2a14f080e059079456dd84925542c9796b71"))
+
+)
