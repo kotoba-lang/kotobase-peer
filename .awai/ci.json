@@ -1,0 +1,31 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-clj24:20261216",
+  "jobs": [
+    {
+      "id": "test",
+      "steps": [
+        {
+          "id": "step-3",
+          "run": "clojure -M:test"
+        }
+      ],
+      "install": [
+        "for f in $(git ls-files 'deps.edn' '*/deps.edn' | grep -v node_modules); do d=$(dirname \"$f\"); (cd \"$d\" && { clojure -P || echo \"awai-ci: base prefetch skipped in $d\"; } && for a in $(bb -e '(->> (clojure.edn/read-string (slurp \"deps.edn\")) :aliases keys (map #(subs (str %) 1)) (clojure.string/join \" \") println)'); do clojure -P -M:$a || echo \"awai-ci: prefetch of alias $a skipped in $d\"; done); done; for f in $(git ls-files 'bb.edn' '*/bb.edn' | grep -v node_modules); do (cd \"$(dirname \"$f\")\" && { bb prepare || echo \"awai-ci: bb prepare skipped\"; }); done"
+      ]
+    },
+    {
+      "id": "test-cljs",
+      "steps": [
+        {
+          "id": "step-5",
+          "run": "npm run test:cljs"
+        }
+      ],
+      "install": [
+        "npm install",
+        "for f in $(git ls-files 'deps.edn' '*/deps.edn' | grep -v node_modules); do d=$(dirname \"$f\"); (cd \"$d\" && { clojure -P || echo \"awai-ci: base prefetch skipped in $d\"; } && for a in $(bb -e '(->> (clojure.edn/read-string (slurp \"deps.edn\")) :aliases keys (map #(subs (str %) 1)) (clojure.string/join \" \") println)'); do clojure -P -M:$a || echo \"awai-ci: prefetch of alias $a skipped in $d\"; done); done; for f in $(git ls-files 'bb.edn' '*/bb.edn' | grep -v node_modules); do (cd \"$(dirname \"$f\")\" && { bb prepare || echo \"awai-ci: bb prepare skipped\"; }); done"
+      ]
+    }
+  ]
+}
