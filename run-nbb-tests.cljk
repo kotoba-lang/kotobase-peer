@@ -103,7 +103,7 @@
       (.writeFileSync fs (str "out/" entry-file) entry)
       (println "nbb classpath:" (classpath))
       (println "test namespaces:" nss)
-      (let [result (.spawnSync cp-mod "npx" #js ["kbb" "--backend" "sci" "-cp" (str (classpath) ":out") (str "out/" entry-file)]
+      (let [result (.spawnSync cp-mod "kbb" #js ["--backend" "sci" "-cp" (str (classpath) ":out") (str "out/" entry-file)]
                                 #js {:stdio "inherit"})]
         (js/process.exit (or (.-status result) 1))))))
 
