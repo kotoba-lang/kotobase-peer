@@ -1,0 +1,20 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-clj24:20261217",
+  "jobs": [
+    {
+      "id": "kbb-tooling",
+      "memoryMiB": 4096,
+      "install": [
+        "d=.awai-ci/kotoba; git init -q $d && git -C $d remote add origin https://github.com/kotoba-lang/kotoba.git && git -C $d sparse-checkout set --no-cone '/lib/*/src/' && git -C $d fetch -q --depth 1 --filter=blob:none origin c59d8fd4a5f4de6f8d51df28768e97b78d3f31fd && git -C $d checkout -q FETCH_HEAD"
+      ],
+      "steps": [
+        {
+          "id": "test",
+          "run": "node .awai/cljk-checks.mts test --kotoba .awai-ci/kotoba",
+          "timeoutSec": 1800
+        }
+      ]
+    }
+  ]
+}
